@@ -1,9 +1,12 @@
 /** @format */
+import 'express-async-errors';
 import express, { Express } from 'express';
 import errorHandlerMiddleware from './middleware/error-handler';
 import notFound from './middleware/not-found';
 import connectDB from './db/connect';
 import dotenv from 'dotenv';
+import { getAllProductsStatic } from './controllers/products';
+import productsRouter from './routes/products';
 
 dotenv.config();
 
@@ -16,9 +19,8 @@ app.get('/', (req, res) => {
   res.send('<h1>Store Api</h1> <a href="/api/v1/products">Products routes</a>');
 });
 
-app.get('/api/v1/products', (req, res) => {
-  res.send();
-});
+// Router middleware
+app.use('/api/v1/products', productsRouter);
 
 //Error Middleware
 app.use(notFound);
